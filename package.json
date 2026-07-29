@@ -91,7 +91,7 @@
     "vite": "^8.0.16",
     "homepage": "https://github.com/rutwiksakpal/dev-portfolio.git",
     "predeploy": "npm run build",
-    npm "deploy": "gh-pages -d dist"
+    "deploy": "gh-pages -d dist"
 }   
   }
   
