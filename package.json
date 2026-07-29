@@ -5,7 +5,6 @@
     "description": "Personal portfolio website of Rutwik Sakpal — Software Development Engineer.",
     "sideEffects": false,
     "type": "module",
-    "packageManager": "yarn@1.22.22",
     "packageManager": "npm@11",
     "engines": {
       "node": ">=20"
@@ -16,9 +15,7 @@
       "build:dev": "vite build --mode development",
       "preview": "vite preview",
       "lint": "eslint .",
-      "format": "prettier --write .",
-      "predeploy": "npm run build",
-      "deploy": "gh-pages -d dist"
+      "format": "prettier --write ."
     },
     "dependencies": {
       "@hookform/resolvers": "^5.2.2",
