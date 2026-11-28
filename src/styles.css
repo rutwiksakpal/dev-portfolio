@@ -1371,6 +1371,220 @@ h3 {
   }
 }
 
+/* Lead capture — shared form extras */
+.form-honey {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.form-success {
+  background: var(--surface);
+  border: 1px solid #303030;
+  border-radius: 12px;
+  padding: 48px 24px;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  text-align: center;
+}
+.form-success-icon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(52, 211, 153, 0.12);
+  color: var(--accent-green);
+  margin-bottom: 8px;
+}
+.form-success strong {
+  font:
+    700 18px "Manrope",
+    sans-serif;
+}
+.form-success p {
+  color: var(--muted);
+  font-size: 14px;
+}
+.form-fallback {
+  color: var(--accent-violet-text);
+  min-height: 44px;
+}
+
+/* Lead capture — popup */
+.lead-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(4, 4, 4, 0.72);
+  backdrop-filter: blur(6px);
+}
+.lead-overlay[data-state="open"] {
+  animation: lead-fade-in 0.25s ease;
+}
+/* No exit animation: Radix unmounts immediately on close, which is reliable
+   across browsers and never leaves a lingering overlay. */
+.lead-dialog {
+  position: fixed;
+  z-index: 201;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(520px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--surface);
+  border: 1px solid #333;
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.55);
+}
+.lead-dialog:focus,
+.lead-dialog:focus-visible {
+  outline: none;
+}
+.lead-dialog[data-state="open"] {
+  animation: lead-pop-in 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.lead-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--muted);
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.lead-close:hover {
+  background: #2c2c2c;
+  color: var(--text);
+}
+.lead-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 14px;
+  padding-right: 52px;
+}
+.lead-title {
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 700;
+  max-width: 24ch;
+  padding-right: 40px;
+}
+.lead-subtitle {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 22px;
+  margin: 10px 0 20px;
+}
+.lead-dialog .contact-form {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+}
+.contact-form-compact {
+  gap: 14px;
+}
+.lead-dialog .form-success {
+  border: 0;
+  padding: 32px 8px;
+}
+.lead-skip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  min-height: 44px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+.lead-skip:hover {
+  color: var(--text);
+}
+@keyframes lead-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes lead-pop-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -47%) scale(0.97);
+  }
+}
+@keyframes lead-sheet-in {
+  from {
+    opacity: 0.5;
+    transform: translateY(64px);
+  }
+}
+
+/* Lead capture — mobile sticky bar */
+.lead-bar {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  z-index: 90;
+  display: flex;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid #2e2e2e;
+  border-radius: 16px;
+  background: rgba(17, 17, 17, 0.92);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease,
+    visibility 0.25s;
+}
+.lead-bar.is-visible {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0);
+}
+.lead-bar-whatsapp {
+  width: 48px;
+  min-height: 48px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--accent-green);
+  transition: background 0.2s;
+}
+.lead-bar-whatsapp:hover {
+  background: #2a2a2a;
+}
+.lead-bar-cta {
+  flex: 1;
+  min-height: 48px;
+}
+
 /* Footer */
 .site-footer {
   border-top: 1px solid var(--line);
@@ -1626,6 +1840,42 @@ h3 {
   }
   .hero-bottom > span:last-child {
     text-align: left;
+  }
+}
+@media (max-width: 639px) {
+  /* Popup becomes a bottom sheet on phones. */
+  .lead-dialog {
+    left: 0;
+    right: 0;
+    top: auto;
+    bottom: 0;
+    transform: none;
+    width: 100%;
+    max-height: calc(100vh - 16px);
+    max-height: calc(100dvh - 16px);
+    border-radius: 20px 20px 0 0;
+    border-left: 0;
+    border-right: 0;
+    border-bottom: 0;
+    padding: 24px 20px calc(20px + env(safe-area-inset-bottom));
+  }
+  .lead-dialog[data-state="open"] {
+    animation: lead-sheet-in 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .lead-title {
+    font-size: 21px;
+    line-height: 29px;
+  }
+}
+@media (max-width: 767px) {
+  /* Keep the footer clear of the sticky lead bar. */
+  .site-footer {
+    padding-bottom: calc(100px + env(safe-area-inset-bottom));
+  }
+}
+@media (min-width: 768px) {
+  .lead-bar {
+    display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {
