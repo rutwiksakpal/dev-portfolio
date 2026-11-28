@@ -4,7 +4,7 @@ export function Footer() {
   return (
     <footer className="site-footer">
       <div className="container-editorial">
-        <div className="footer-top">
+        <div className="footer-top" data-reveal>
           <div className="footer-lead">
             <p>Have an idea?</p>
             <a href="#contact">

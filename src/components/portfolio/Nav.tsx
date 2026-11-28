@@ -10,10 +10,54 @@ const links = [
   { href: "#experience", label: "Experience" },
 ];
 
+const sectionIds = [
+  "top",
+  "about",
+  "services",
+  "work",
+  "skills",
+  "experience",
+  "process",
+  "faq",
+  "contact",
+];
+
 export function Nav() {
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("");
+  const [scrolled, setScrolled] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
+
+  // Subtle elevation once the page is scrolled.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Highlight the nav link for the section currently in view.
+  useEffect(() => {
+    if (!("IntersectionObserver" in window)) return;
+    const sections = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => Boolean(el));
+    if (sections.length === 0) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const id = `#${entry.target.id}`;
+          setActive(links.some((link) => link.href === id) ? id : "");
+        }
+      },
+      { rootMargin: "-40% 0px -55% 0px", threshold: 0 },
+    );
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
   useEffect(() => {
     if (!open) return;
     const previous = document.body.style.overflow;
@@ -22,6 +66,7 @@ export function Nav() {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setOpen(false);
+        toggleRef.current?.focus();
         return;
       }
       if (event.key !== "Tab") return;
@@ -56,14 +101,18 @@ export function Nav() {
   }, [open]);
 
   return (
-    <header className={`site-header ${open ? "menu-open" : ""}`}>
+    <header className={`site-header ${open ? "menu-open" : ""} ${scrolled ? "is-scrolled" : ""}`}>
       <nav className="header-inner container-editorial" aria-label="Main navigation">
         <a href="#top" onClick={() => setOpen(false)} aria-label="Rutwik Sakpal, home">
           <Logo />
         </a>
         <div className="desktop-nav">
           {links.map((link) => (
-            <a key={link.href} href={link.href}>
+            <a
+              key={link.href}
+              href={link.href}
+              aria-current={active === link.href ? "location" : undefined}
+            >
               {link.label}
             </a>
           ))}

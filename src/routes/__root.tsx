@@ -80,7 +80,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "Portfolio of Rutwik Sakpal, Web Developer specializing in JavaScript, full-stack development, WordPress, Shopify, and CMS-based application development.",
       },
       { name: "author", content: "Rutwik Sakpal" },
-      { name: "theme-color", content: "#0080f0" },
+      { name: "theme-color", content: "#0a0a0a" },
       { property: "og:title", content: "Rutwik Sakpal, Web Developer" },
       {
         property: "og:description",

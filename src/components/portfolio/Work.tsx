@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { ArrowDown, ArrowUp, ArrowUpRight, Github } from "lucide-react";
 import { SectionHeading } from "./SectionHeading";
 
@@ -192,6 +192,8 @@ const filters: { id: "all" | Category; label: string }[] = [
 export function Work() {
   const [filter, setFilter] = useState<(typeof filters)[number]["id"]>("all");
   const [showAll, setShowAll] = useState(false);
+  // Cards from this index onward play a gentle entrance when the list changes.
+  const [enterFrom, setEnterFrom] = useState<number | null>(null);
   const filtered =
     filter === "all" ? projects : projects.filter((project) => project.categories.includes(filter));
   const visible = showAll ? filtered : filtered.slice(0, 6);
@@ -199,7 +201,7 @@ export function Work() {
   return (
     <section id="work" className="page-section">
       <div className="container-editorial">
-        <div className="section-intro">
+        <div className="section-intro" data-reveal>
           <SectionHeading
             eyebrow="Selected work"
             title="A selection of things I've helped bring to life."
@@ -224,6 +226,7 @@ export function Work() {
                 onClick={() => {
                   setFilter(item.id);
                   setShowAll(false);
+                  setEnterFrom(0);
                 }}
               >
                 {item.label}
@@ -235,9 +238,14 @@ export function Work() {
         <p className="sr-only" aria-live="polite">
           Showing {visible.length} of {filtered.length} projects
         </p>
-        <div id="project-grid" className="project-grid">
+        <div id="project-grid" className="project-grid" data-reveal="group">
           {visible.map((project, index) => (
-            <article key={project.name} className="project-card">
+            <article
+              key={`${filter}-${project.name}`}
+              className={`project-card${enterFrom !== null && index >= enterFrom ? " card-enter" : ""}`}
+              data-reveal-item
+              style={{ "--reveal-delay": `${(index % 6) * 70}ms` } as CSSProperties}
+            >
               <a
                 href={project.href}
                 target="_blank"
@@ -283,7 +291,10 @@ export function Work() {
           <div className="project-more">
             <button
               type="button"
-              onClick={() => setShowAll(!showAll)}
+              onClick={() => {
+                setShowAll(!showAll);
+                setEnterFrom(showAll ? null : 6);
+              }}
               aria-expanded={showAll}
               aria-controls="project-grid"
               className="btn-secondary"

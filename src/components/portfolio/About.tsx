@@ -5,7 +5,7 @@ import { SectionHeading } from "./SectionHeading";
 export function About() {
   return (
     <section id="about" className="page-section">
-      <div className="container-editorial about-layout">
+      <div className="container-editorial about-layout" data-reveal>
         <div>
           <SectionHeading
             eyebrow="A little about me"

@@ -96,7 +96,7 @@ export function Skills() {
   return (
     <section id="skills" className="page-section">
       <div className="container-editorial">
-        <div className="skills-layout">
+        <div className="skills-layout" data-reveal>
           <div>
             <SectionHeading
               eyebrow="Skills & tools"
@@ -113,7 +113,7 @@ export function Skills() {
                   aria-label={copied ? "Copied code" : "Copy code"}
                 >
                   {copied ? <Check size={16} /> : <Copy size={16} />}{" "}
-                  <span>{copied ? "Copied" : "Copy"}</span>
+                  <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
                 </button>
               </div>
               <pre>

@@ -42,7 +42,7 @@ export function Contact() {
   }
   return (
     <section id="contact" className="page-section contact-section">
-      <div className="container-editorial contact-layout">
+      <div className="container-editorial contact-layout" data-reveal>
         <div>
           <SectionHeading
             eyebrow="Let's connect"
@@ -94,14 +94,26 @@ export function Contact() {
             ))}
           </div>
         </div>
-        <form onSubmit={onSubmit} className="contact-form">
+        <form onSubmit={onSubmit} className="contact-form" aria-busy={status === "sending"}>
           <div className="form-intro">
             <span>Start a conversation</span>
             <p>Tell me a little about what you're looking for.</p>
           </div>
           <div className="name-fields">
-            <Field label="First name" name="firstName" required placeholder="First name" />
-            <Field label="Last name" name="lastName" required placeholder="Last name" />
+            <Field
+              label="First name"
+              name="firstName"
+              required
+              placeholder="First name"
+              autoComplete="given-name"
+            />
+            <Field
+              label="Last name"
+              name="lastName"
+              required
+              placeholder="Last name"
+              autoComplete="family-name"
+            />
           </div>
           <Field
             label="Email address"
@@ -109,6 +121,7 @@ export function Contact() {
             type="email"
             required
             placeholder="you@example.com"
+            autoComplete="email"
           />
           <label className="form-field">
             <span>Project type</span>
@@ -165,17 +178,25 @@ function Field({
   type = "text",
   required,
   placeholder,
+  autoComplete,
 }: {
   label: string;
   name: string;
   type?: string;
   required?: boolean;
   placeholder?: string;
+  autoComplete?: string;
 }) {
   return (
     <label className="form-field">
       <span>{label}</span>
-      <input name={name} type={type} required={required} placeholder={placeholder} />
+      <input
+        name={name}
+        type={type}
+        required={required}
+        placeholder={placeholder}
+        autoComplete={autoComplete}
+      />
     </label>
   );
 }
