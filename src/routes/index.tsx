@@ -12,6 +12,7 @@ import { Process } from "@/components/portfolio/Process";
 import { FAQ } from "@/components/portfolio/FAQ";
 import { Contact } from "@/components/portfolio/Contact";
 import { Footer } from "@/components/portfolio/Footer";
+import { LeadCapture } from "@/components/portfolio/LeadCapture";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -80,6 +81,7 @@ function Home() {
         <Contact />
       </main>
       <Footer />
+      <LeadCapture />
     </div>
   );
 }
