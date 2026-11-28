@@ -1,7 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Nav } from "@/components/portfolio/Nav";
-import { MobileNav } from "@/components/portfolio/MobileNav";
-import { WhatsAppFab } from "@/components/portfolio/WhatsAppFab";
 import { Hero } from "@/components/portfolio/Hero";
 import { About } from "@/components/portfolio/About";
 import { Services } from "@/components/portfolio/Services";
@@ -10,6 +8,7 @@ import { Skills } from "@/components/portfolio/Skills";
 import { Experience } from "@/components/portfolio/Experience";
 import { Process } from "@/components/portfolio/Process";
 
+import { FAQ } from "@/components/portfolio/FAQ";
 import { Contact } from "@/components/portfolio/Contact";
 import { Footer } from "@/components/portfolio/Footer";
 
@@ -74,12 +73,11 @@ function Home() {
         <Skills />
         <Experience />
         <Process />
-        
+        <FAQ />
+
         <Contact />
       </main>
       <Footer />
-      <MobileNav />
-      <WhatsAppFab />
     </div>
   );
 }

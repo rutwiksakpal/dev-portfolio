@@ -7,7 +7,9 @@ export function useTheme() {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    const stored = (typeof localStorage !== "undefined" && (localStorage.getItem("theme") as Theme | null)) || null;
+    const stored =
+      (typeof localStorage !== "undefined" && (localStorage.getItem("theme") as Theme | null)) ||
+      null;
     const initial: Theme = stored ?? "dark";
     setTheme(initial);
     document.documentElement.classList.toggle("dark", initial === "dark");
@@ -20,7 +22,9 @@ export function useTheme() {
       document.documentElement.classList.toggle("dark", next === "dark");
       try {
         localStorage.setItem("theme", next);
-      } catch {}
+      } catch {
+        // Theme still applies for this session if storage is unavailable.
+      }
       return next;
     });
   };

@@ -1,68 +1,59 @@
+import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import rutwikPhoto from "@/assets/rutwik.jpg";
+import { SectionHeading } from "./SectionHeading";
 
 export function About() {
   return (
-    <section id="about" className="py-14 md:py-20">
-      <div className="container-editorial">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 md:gap-14 items-start">
-          <div className="lg:col-span-4">
-            <p className="label-eyebrow mb-6">
-              <span className="text-accent">01</span> · About
+    <section id="about" className="page-section">
+      <div className="container-editorial about-layout">
+        <div>
+          <SectionHeading
+            eyebrow="A little about me"
+            title="A developer who thinks beyond the build."
+            description="From the first conversation to the final launch, I bring the whole picture together."
+          />
+          <div className="about-copy">
+            <p>
+              I'm Rutwik Sakpal, a web developer based in Mumbai. I build modern applications,
+              ecommerce platforms, and business websites with a focus on useful, intuitive
+              experiences.
             </p>
-
-            <div className="relative bento p-4 md:p-5 max-w-sm">
-              <span
-                aria-hidden
-                className="absolute -inset-3 rounded-[1.75rem] blur-2xl opacity-40 -z-10"
-                style={{ background: "var(--gradient-primary)" }}
-              />
-              <div className="relative overflow-hidden rounded-2xl aspect-[4/5] bg-surface-2">
-                <img
-                  src={rutwikPhoto}
-                  alt="Rutwik Sakpal, Web Developer"
-                  className="h-full w-full object-cover"
-                  loading="lazy"
-                />
-              </div>
-              <div className="mt-4 flex items-center justify-between px-1">
-                <div>
-                  <p className="text-sm font-semibold">Rutwik Sakpal</p>
-                  <p className="text-xs text-muted-foreground">Web Developer</p>
-                </div>
-                <span className="inline-flex items-center gap-1.5 text-[11px] text-muted-foreground">
-                  <span className="h-1.5 w-1.5 rounded-full bg-accent pulse-dot" />
-                  Available
-                </span>
-              </div>
-            </div>
+            <p>
+              My work spans client requirements, wireframing, development, deployment, SEO, and
+              ongoing website management. I enjoy working closely with clients and teams to turn
+              ideas into practical digital solutions.
+            </p>
           </div>
-
-          <div className="lg:col-span-8">
-            <h2 className="font-display text-4xl md:text-5xl font-semibold leading-[1.05] tracking-tight">
-              A developer who thinks like a{" "}
-              <span className="gradient-text">builder</span> and a strategist.
-            </h2>
-            <p className="mt-6 text-[15px] text-muted-foreground leading-relaxed max-w-2xl">
-              From client requirements and wireframes to development, deployment, and ongoing improvements, I enjoy bringing the whole picture together.
-            </p>
-
-            <div className="mt-8 space-y-5 text-[15px] leading-relaxed text-muted-foreground max-w-2xl">
-              <p>
-                I'm a <span className="text-foreground">Web Developer</span> with
-                professional experience building modern web applications, business websites, and
-                digital solutions. My expertise spans JavaScript, frontend development, full-stack
-                concepts, WordPress, Shopify, and CMS-based application development.
-              </p>
-              <p>
-                Over the course of my career I've delivered responsive websites, eCommerce
-                platforms, landing pages, and custom business solutions while managing complete
-                project lifecycles, from requirement gathering and solution planning to
-                development, deployment, and post-launch optimization.
-              </p>
-              <p>
-                I also work on CMS customization, API integrations, technical SEO, performance optimization, and ongoing website management, collaborating with clients and teams throughout the process.
-              </p>
+          <div className="about-benefits">
+            <span>
+              <CheckCircle2 size={17} /> From idea to launch
+            </span>
+            <span>
+              <CheckCircle2 size={17} /> Built for real people
+            </span>
+            <span>
+              <CheckCircle2 size={17} /> Thoughtful ongoing support
+            </span>
+          </div>
+          <a className="text-link" href="#experience">
+            More about my experience <ArrowUpRight size={17} />
+          </a>
+        </div>
+        <div className="profile-card">
+          <div className="profile-image">
+            <img src={rutwikPhoto} alt="Rutwik Sakpal" loading="lazy" />
+          </div>
+          <div className="profile-meta">
+            <div>
+              <strong>Rutwik Sakpal</strong>
+              <span>Web developer · Mumbai, India</span>
             </div>
+            <span className="profile-status">
+              <i /> Available
+            </span>
+          </div>
+          <div className="profile-index">
+            01 / About me <span>↗</span>
           </div>
         </div>
       </div>
