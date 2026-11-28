@@ -1,55 +1,132 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 import { Logo } from "./Logo";
-import { ThemeToggle } from "./ThemeToggle";
 
 const links = [
   { href: "#about", label: "About" },
   { href: "#services", label: "Services" },
-  { href: "#work", label: "Work" },
+  { href: "#work", label: "Projects" },
   { href: "#skills", label: "Skills" },
-  { href: "#contact", label: "Contact" },
+  { href: "#experience", label: "Experience" },
 ];
 
 export function Nav() {
-  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    if (!open) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    menuRef.current?.querySelector<HTMLElement>("summary")?.focus();
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const items = [
+        toggleRef.current,
+        ...Array.from(
+          menuRef.current?.querySelectorAll<HTMLElement>(
+            "summary, details[open] a, .mobile-menu-cta",
+          ) ?? [],
+        ),
+      ].filter((item): item is HTMLElement => Boolean(item));
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last?.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first?.focus();
+      }
+    };
+    const onResize = () => {
+      if (window.innerWidth >= 768) setOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("resize", onResize);
+    return () => {
+      document.body.style.overflow = previous;
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [open]);
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 backdrop-blur-xl border-b ${
-        scrolled
-          ? "bg-background/75 border-border shadow-sm"
-          : "bg-background/50 border-transparent"
-      }`}
-    >
-      <nav className="container-editorial flex items-center justify-between h-16 md:h-20">
-        <a href="#top" className="group">
+    <header className={`site-header ${open ? "menu-open" : ""}`}>
+      <nav className="header-inner container-editorial" aria-label="Main navigation">
+        <a href="#top" onClick={() => setOpen(false)} aria-label="Rutwik Sakpal, home">
           <Logo />
         </a>
-        <ul className="hidden md:flex items-center gap-1 text-sm">
-          {links.map((l) => (
-            <li key={l.href}>
-              <a
-                href={l.href}
-                className="px-3.5 py-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-surface transition-colors"
-              >
-                {l.label}
-              </a>
-            </li>
+        <div className="desktop-nav">
+          {links.map((link) => (
+            <a key={link.href} href={link.href}>
+              {link.label}
+            </a>
           ))}
-        </ul>
-        <div className="flex items-center gap-2">
-          <ThemeToggle />
-          <a href="#contact" className="btn-primary hidden md:inline-flex">
-            Get in touch <span aria-hidden>→</span>
-          </a>
         </div>
+        <a href="#contact" className="btn-primary desktop-contact">
+          Let's talk <ArrowUpRight size={16} />
+        </a>
+        <button
+          ref={toggleRef}
+          className="menu-toggle"
+          type="button"
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          onClick={() => setOpen(!open)}
+        >
+          {open ? <X size={21} /> : <Menu size={21} />}
+        </button>
       </nav>
+      {open && (
+        <div ref={menuRef} id="mobile-menu" className="mobile-menu">
+          <div className="mobile-menu-inner">
+            <p className="menu-caption">Explore the portfolio</p>
+            <details open>
+              <summary>
+                Discover <ChevronDown size={18} />
+              </summary>
+              <div className="menu-links">
+                {links.slice(0, 3).map((link) => (
+                  <a key={link.href} href={link.href} onClick={() => setOpen(false)}>
+                    {link.label}
+                    <ArrowUpRight size={16} />
+                  </a>
+                ))}
+              </div>
+            </details>
+            <details>
+              <summary>
+                More about me <ChevronDown size={18} />
+              </summary>
+              <div className="menu-links">
+                {links.slice(3).map((link) => (
+                  <a key={link.href} href={link.href} onClick={() => setOpen(false)}>
+                    {link.label}
+                    <ArrowUpRight size={16} />
+                  </a>
+                ))}
+                <a href="#process" onClick={() => setOpen(false)}>
+                  My process
+                  <ArrowUpRight size={16} />
+                </a>
+              </div>
+            </details>
+            <a
+              href="#contact"
+              className="btn-primary mobile-menu-cta"
+              onClick={() => setOpen(false)}
+            >
+              Start a conversation <ArrowUpRight size={16} />
+            </a>
+          </div>
+        </div>
+      )}
     </header>
   );
 }

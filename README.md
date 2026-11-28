@@ -1,20 +1,20 @@
 # Rutwik Sakpal — Portfolio
 
 Personal portfolio website of Rutwik Sakpal, Software Development Engineer.
-Built with TanStack Start (React 19), Vite 7, Tailwind CSS v4, and TypeScript.
-Package manager: **Yarn**.
+Built with TanStack Start (React 19), Vite 8, Tailwind CSS v4, and TypeScript.
+Package manager: **npm**.
 
 ## Tech stack
 
 - **Framework:** TanStack Start + TanStack Router (file-based routing)
 - **UI:** React 19, Tailwind CSS v4, Radix UI + shadcn-style components
 - **Language:** TypeScript
-- **Package manager:** Yarn (v1 / classic)
+- **Package manager:** npm
 
 ## Requirements
 
-- Node.js **v20 or higher** — <https://nodejs.org/>
-- Yarn — <https://classic.yarnpkg.com/> (install: `npm install -g yarn`)
+- Node.js **v22.12 or higher** — <https://nodejs.org/>
+- npm (included with Node.js)
 - Git — <https://git-scm.com/>
 - A code editor (VS Code recommended)
 
@@ -26,10 +26,10 @@ cd rutwik-portfolio
 code .
 
 # 2. install dependencies
-yarn install
+npm ci
 
 # 3. start the dev server (http://localhost:8080)
-yarn dev
+npm run dev
 ```
 
 Open <http://localhost:8080> in your browser. Hot reload is enabled.
@@ -43,10 +43,10 @@ Open <http://localhost:8080> in your browser. Hot reload is enabled.
 ## 2. Production build
 
 ```bash
-yarn build
+npm run build
 # output: .output/  (server bundle in .output/server, static in .output/public)
 
-yarn preview   # locally preview the built server
+npm run preview   # locally preview the built server
 ```
 
 ## 3. Push to GitHub
@@ -70,13 +70,12 @@ JavaScript on the server (not plain static GitHub Pages).
 
 1. Push to GitHub (step 3).
 2. Go to <https://vercel.com/new>, import the repo.
-3. Framework preset: **Other**. Install command: `yarn install`.
-   Build command: `yarn build`. Output directory: `.output/public`.
+3. Use the **TanStack Start** framework preset, Node.js 22, `npm ci` for installation, and `npm run build` for the build. Leave the output directory at the framework default. Nitro generates `.vercel/output` automatically on Vercel.
 4. Deploy.
 
 ### Netlify
 
-- Build command: `yarn build`
+- Build command: `npm run build`
 - Publish directory: `.output/public`
 - Functions directory (if prompted): `.output/server`
 
