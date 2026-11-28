@@ -19,22 +19,28 @@ const roles = [
     date: "Feb 2024 — Sep 2025",
     body: "Developed and managed websites, integrations and SEO improvements; coordinated a four-person team and communicated with clients throughout delivery.",
   },
+  {
+    role: "Freelance Web & Software Application Developer",
+    company: "Self-employed",
+    date: "2020 — 2024",
+    body: "Built and maintained websites and web applications for freelance clients, handling everything from requirements and UI implementation to deployment, SEO and ongoing support — the foundation of my 5+ years of hands-on development experience.",
+  },
 ];
 export function Experience() {
   return (
     <section id="experience" className="page-section">
       <div className="container-editorial">
-        <div className="section-intro">
+        <div className="section-intro" data-reveal>
           <SectionHeading eyebrow="Experience" title="The journey so far." />
           <p>A blend of hands-on development, client collaboration and continuous learning.</p>
         </div>
-        <div className="experience-layout">
+        <div className="experience-layout" data-reveal>
           <div className="experience-list">
             {roles.map((role) => (
               <article className="experience-item" key={role.company}>
                 <div className="experience-top">
                   <span>{role.date}</span>
-                  <ArrowUpRight size={18} />
+                  <ArrowUpRight size={18} aria-hidden="true" />
                 </div>
                 <h3>{role.role}</h3>
                 <p className="experience-company">{role.company} · Mumbai</p>

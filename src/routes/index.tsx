@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useScrollReveal } from "@/hooks/use-reveal";
 import { Nav } from "@/components/portfolio/Nav";
 import { Hero } from "@/components/portfolio/Hero";
 import { About } from "@/components/portfolio/About";
@@ -62,6 +63,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
+  useScrollReveal();
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Nav />

@@ -24,8 +24,8 @@ const questions = [
 ];
 export function FAQ() {
   return (
-    <section className="page-section">
-      <div className="container-editorial faq-layout">
+    <section id="faq" className="page-section">
+      <div className="container-editorial faq-layout" data-reveal>
         <SectionHeading
           eyebrow="A few answers"
           title="Questions, answered."

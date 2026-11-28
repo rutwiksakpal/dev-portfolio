@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { ArrowUpRight, Code2, Layers, PenTool, Search, Settings, ShoppingBag } from "lucide-react";
 import { SectionHeading } from "./SectionHeading";
 
@@ -43,16 +44,21 @@ export function Services() {
   return (
     <section id="services" className="page-section">
       <div className="container-editorial">
-        <div className="section-intro">
+        <div className="section-intro" data-reveal>
           <SectionHeading eyebrow="What I do" title="Good ideas deserve a great home on the web." />
           <p>
             From a first sketch to a polished launch, I help businesses and teams build their next
             digital experience.
           </p>
         </div>
-        <div className="services-grid">
-          {services.map(({ Icon, title, body, number }) => (
-            <article className="service-card" key={title}>
+        <div className="services-grid" data-reveal="group">
+          {services.map(({ Icon, title, body, number }, index) => (
+            <article
+              className="service-card"
+              key={title}
+              data-reveal-item
+              style={{ "--reveal-delay": `${index * 70}ms` } as CSSProperties}
+            >
               <div className="service-art" aria-hidden="true">
                 <div className="art-window">
                   <span />

@@ -25,7 +25,7 @@ const steps = [
 export function Process() {
   return (
     <section id="process" className="page-section">
-      <div className="container-editorial process-layout">
+      <div className="container-editorial process-layout" data-reveal>
         <SectionHeading
           eyebrow="How I work"
           title="A clear process, from idea to impact."
