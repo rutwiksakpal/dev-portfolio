@@ -27,9 +27,7 @@ export function Hero() {
           </h1>
 
           <p className="mt-7 md:mt-8 text-base md:text-lg text-muted-foreground max-w-2xl leading-relaxed">
-            I'm Rutwik, a Software Development Engineer specializing in modern web apps,
-            eCommerce, and CMS-based products. I design, build, and optimize things
-            end to end, from architecture to launch.
+            I'm Rutwik Sakpal, a web developer building useful applications, ecommerce stores, and engaging websites. From the first idea to launch and beyond, I bring digital experiences to life.
           </p>
 
           <div className="mt-9 md:mt-10 flex flex-wrap gap-3">
@@ -44,8 +42,8 @@ export function Hero() {
 
         <dl className="mt-20 md:mt-28 grid grid-cols-1 sm:grid-cols-3 gap-6 md:gap-8">
           {[
-            { k: "5+ yrs", v: "Building web, eCommerce & CMS-based products" },
-            { k: "25+", v: "Projects delivered end to end" },
+            { k: "Web apps", v: "Thoughtful products built for real people" },
+            { k: "19", v: "Selected projects across platforms and industries" },
             { k: "Full-stack", v: "Requirement to deploy & post-launch" },
           ].map((s) => (
             <div key={s.k} className="bento p-6 md:p-7">

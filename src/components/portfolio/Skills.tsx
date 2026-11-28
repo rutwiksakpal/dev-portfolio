@@ -1,36 +1,10 @@
 const groups = [
-  {
-    label: "eCommerce",
-    items: [
-      "Shopify (Liquid)",
-      "Theme Development",
-      "Storefront API",
-      "Custom Sections & Apps",
-      "WooCommerce",
-      "Multi-Currency",
-      "Cart & Checkout",
-    ],
-  },
-  {
-    label: "CMS & Platforms",
-    items: ["WordPress", "Custom Theme & Plugin Dev", "Elementor", "Webflow", "Wix Studio", "Kajabi", "GoHighLevel"],
-  },
-  {
-    label: "Frontend",
-    items: ["HTML5", "CSS3", "JavaScript (ES6+)", "ReactJS", "Tailwind CSS", "Bootstrap", "Responsive", "Accessibility"],
-  },
-  {
-    label: "Backend & Integrations",
-    items: ["PHP", "Node.js", "MySQL", "REST APIs", "Contact Form 7", "Payment Gateways", "Git & GitHub"],
-  },
-  {
-    label: "SEO, CRO & Analytics",
-    items: ["Technical SEO", "On-Page SEO", "Rank Math", "Google My Business", "CRO", "Core Web Vitals", "GA / Meta"],
-  },
-  {
-    label: "UI/UX & Design",
-    items: ["Figma", "Adobe XD", "Wireframing", "Prototyping", "Design Systems", "Usability Testing", "Hotjar / Clarity"],
-  },
+  { label: "CMS & ecommerce", items: ["WordPress", "Shopify", "WooCommerce", "Elementor", "ACF & CPT", "Shopify Liquid", "Theme & plugin development", "Wix"] },
+  { label: "Frontend", items: ["HTML5", "CSS3", "JavaScript", "React.js", "Tailwind CSS", "Bootstrap", "jQuery", "Responsive design"] },
+  { label: "Backend & integrations", items: ["Node.js", "Express.js", "PHP", "Laravel", "MySQL", "MongoDB", "REST APIs", "Authentication"] },
+  { label: "SEO & performance", items: ["Technical SEO", "On-page SEO", "Rank Math", "Yoast SEO", "Google Search Console", "Analytics", "Core Web Vitals", "Schema markup"] },
+  { label: "Deployment & management", items: ["Git & GitHub", "Hosting & cPanel", "Domain & DNS", "Website migration", "Maintenance", "Client communication", "Project planning"] },
+  { label: "Design & AI tools", items: ["Figma to HTML", "Wireframing", "UI/UX coordination", "ChatGPT", "Claude", "OpenAI Codex", "Cursor AI", "Prompt engineering"] },
 ];
 
 export function Skills() {

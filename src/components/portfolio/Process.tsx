@@ -11,7 +11,7 @@ export function Process() {
       <div className="container-editorial">
         <div className="mb-14 max-w-2xl">
           <p className="label-eyebrow mb-4">
-            <span className="text-accent">05</span> · How I Work
+            <span className="text-accent">06</span> · How I Work
           </p>
           <h2 className="font-display text-4xl md:text-5xl font-semibold leading-[1.05]">
             A straightforward{" "}

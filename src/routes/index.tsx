@@ -7,6 +7,7 @@ import { About } from "@/components/portfolio/About";
 import { Services } from "@/components/portfolio/Services";
 import { Work } from "@/components/portfolio/Work";
 import { Skills } from "@/components/portfolio/Skills";
+import { Experience } from "@/components/portfolio/Experience";
 import { Process } from "@/components/portfolio/Process";
 
 import { Contact } from "@/components/portfolio/Contact";
@@ -15,17 +16,17 @@ import { Footer } from "@/components/portfolio/Footer";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Rutwik Sakpal, Software Development Engineer & Full-Stack Developer" },
+      { title: "Rutwik Sakpal, Web Developer & Full-Stack Developer" },
       {
         name: "description",
         content:
-          "Portfolio of Rutwik Sakpal, Software Development Engineer building modern web apps, eCommerce platforms, and CMS-based business solutions with JavaScript, WordPress, and Shopify.",
+          "Portfolio of Rutwik Sakpal, Web Developer building modern web apps, eCommerce platforms, and CMS-based business solutions with JavaScript, WordPress, and Shopify.",
       },
-      { property: "og:title", content: "Rutwik Sakpal, Software Development Engineer" },
+      { property: "og:title", content: "Rutwik Sakpal, Web Developer" },
       {
         property: "og:description",
         content:
-          "Full-stack developer specializing in JavaScript, WordPress, Shopify, and CMS-based application development. 25+ projects delivered end-to-end.",
+          "Full-stack developer specializing in JavaScript, WordPress, Shopify, and CMS-based application development. Selected work across websites, ecommerce, and applications.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -37,8 +38,8 @@ export const Route = createFileRoute("/")({
           "@context": "https://schema.org",
           "@type": "Person",
           name: "Rutwik Sakpal",
-          jobTitle: "Software Development Engineer",
-          email: "mailto:rutwiksakpal858@gmail.com",
+          jobTitle: "Web Developer",
+          email: "mailto:work@codewithrutwik.space",
           sameAs: [
             "https://www.linkedin.com/in/rutwiksakpal-dev/",
             "https://github.com/rutwiksakpal",
@@ -71,6 +72,7 @@ function Home() {
         <Services />
         <Work />
         <Skills />
+        <Experience />
         <Process />
         
         <Contact />

@@ -34,7 +34,7 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: { error: unknown; reset: () => void }) {
   console.error(error);
   const router = useRouter();
 
@@ -74,15 +74,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
-      { title: "Rutwik Sakpal, Software Development Engineer & Full-Stack Developer" },
+      { title: "Rutwik Sakpal, Web Developer & Full-Stack Developer" },
       {
         name: "description",
         content:
-          "Portfolio of Rutwik Sakpal, Software Development Engineer specializing in JavaScript, full-stack development, WordPress, Shopify, and CMS-based application development.",
+          "Portfolio of Rutwik Sakpal, Web Developer specializing in JavaScript, full-stack development, WordPress, Shopify, and CMS-based application development.",
       },
       { name: "author", content: "Rutwik Sakpal" },
       { name: "theme-color", content: "#0080f0" },
-      { property: "og:title", content: "Rutwik Sakpal, Software Development Engineer" },
+      { property: "og:title", content: "Rutwik Sakpal, Web Developer" },
       {
         property: "og:description",
         content:
