@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { Mail, MessageCircle, Linkedin, Github, ArrowRight, Loader2 } from "lucide-react";
 
-const RECIPIENT = "info@syveradigital.com";
+const RECIPIENT = "work@codewithrutwik.space";
 const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${RECIPIENT}`;
 
 export function Contact() {
@@ -72,7 +72,7 @@ export function Contact() {
             <ul className="mt-10 space-y-2">
               {[
                 { Icon: MessageCircle, label: "WhatsApp", href: "https://wa.me/919637782385" },
-                { Icon: Mail, label: "rutwiksakpal858@gmail.com", href: "mailto:rutwiksakpal858@gmail.com" },
+                { Icon: Mail, label: "work@codewithrutwik.space", href: "mailto:work@codewithrutwik.space" },
                 { Icon: Linkedin, label: "linkedin.com/in/rutwiksakpal-dev", href: "https://www.linkedin.com/in/rutwiksakpal-dev/" },
                 { Icon: Github, label: "github.com/rutwiksakpal", href: "https://github.com/rutwiksakpal" },
               ].map(({ Icon, label, href }) => (
@@ -107,7 +107,6 @@ export function Contact() {
                 <option>Shopify</option>
                 <option>WordPress</option>
                 <option>Full-Stack SaaS</option>
-                <option>Mobile App</option>
                 <option>SEO</option>
                 <option>UI/UX</option>
                 <option>Other</option>

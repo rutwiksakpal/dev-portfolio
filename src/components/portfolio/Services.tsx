@@ -1,38 +1,38 @@
-import { Layers, ShoppingBag, Search, PenTool, Code2, Smartphone } from "lucide-react";
+import { Layers, ShoppingBag, Search, PenTool, Code2, Settings } from "lucide-react";
 
 const services = [
   {
     Icon: Layers,
     title: "WordPress Development",
-    body: "Custom themes and plugins, WooCommerce, Elementor, headless WordPress and CMS architecture built for scale and easy editing.",
+    body: "Custom themes and plugins, WooCommerce, Elementor and CMS customization for easy-to-manage websites.",
     span: "md:col-span-2",
   },
   {
     Icon: ShoppingBag,
     title: "Shopify Development",
-    body: "Custom Liquid themes, sections and apps, Storefront API, and product/collection/cart/checkout optimization for DTC brands.",
+    body: "Shopify theme customization, Liquid, product updates and storefront development for ecommerce brands.",
   },
   {
     Icon: Search,
     title: "SEO",
-    body: "Technical and on-page SEO, Core Web Vitals, schema, Rank Math, Google My Business, and site architecture that ranks and converts.",
+    body: "Technical and on-page SEO, Core Web Vitals, schema, Rank Math and website performance improvements.",
   },
   {
     Icon: PenTool,
     title: "UI/UX Design",
-    body: "Wireframing and prototyping in Figma and Adobe XD, design systems, usability testing with Hotjar and Microsoft Clarity.",
+    body: "Wireframing, responsive UI development and collaboration with design teams to turn ideas into interfaces.",
     span: "md:col-span-2",
   },
   {
     Icon: Code2,
     title: "Full-Stack SaaS",
-    body: "End-to-end SaaS builds with React, Node, PHP, MySQL/Postgres, REST APIs, auth, billing, and third-party integrations.",
+    body: "Web applications with React, Node, PHP, databases, REST APIs, authentication and third-party integrations.",
     span: "md:col-span-2",
   },
   {
-    Icon: Smartphone,
-    title: "Mobile Apps",
-    body: "Cross-platform mobile apps with a React-based stack, connected to your SaaS backend, APIs, and payment gateways.",
+    Icon: Settings,
+    title: "Website Management",
+    body: "Content updates, hosting, deployment, maintenance and ongoing improvements after launch.",
   },
 ];
 

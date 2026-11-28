@@ -19,7 +19,7 @@ export function About() {
               <div className="relative overflow-hidden rounded-2xl aspect-[4/5] bg-surface-2">
                 <img
                   src={rutwikPhoto}
-                  alt="Rutwik Sakpal, Software Development Engineer"
+                  alt="Rutwik Sakpal, Web Developer"
                   className="h-full w-full object-cover"
                   loading="lazy"
                 />
@@ -27,7 +27,7 @@ export function About() {
               <div className="mt-4 flex items-center justify-between px-1">
                 <div>
                   <p className="text-sm font-semibold">Rutwik Sakpal</p>
-                  <p className="text-xs text-muted-foreground">Software Development Engineer</p>
+                  <p className="text-xs text-muted-foreground">Web Developer</p>
                 </div>
                 <span className="inline-flex items-center gap-1.5 text-[11px] text-muted-foreground">
                   <span className="h-1.5 w-1.5 rounded-full bg-accent pulse-dot" />
@@ -43,13 +43,12 @@ export function About() {
               <span className="gradient-text">builder</span> and a strategist.
             </h2>
             <p className="mt-6 text-[15px] text-muted-foreground leading-relaxed max-w-2xl">
-              5+ years of hands-on software development combined with product and business
-              thinking, so what ships is scalable and result oriented.
+              From client requirements and wireframes to development, deployment, and ongoing improvements, I enjoy bringing the whole picture together.
             </p>
 
             <div className="mt-8 space-y-5 text-[15px] leading-relaxed text-muted-foreground max-w-2xl">
               <p>
-                I'm a <span className="text-foreground">Software Development Engineer</span> with
+                I'm a <span className="text-foreground">Web Developer</span> with
                 professional experience building modern web applications, business websites, and
                 digital solutions. My expertise spans JavaScript, frontend development, full-stack
                 concepts, WordPress, Shopify, and CMS-based application development.
@@ -61,10 +60,7 @@ export function About() {
                 development, deployment, and post-launch optimization.
               </p>
               <p>
-                Alongside development, I work as a{" "}
-                <span className="text-foreground">Website Design & Digital Solutions Strategist</span>,
-                helping teams define their digital presence through website architecture, UI/UX,
-                performance optimization, SEO fundamentals, and technology-driven growth strategies.
+                I also work on CMS customization, API integrations, technical SEO, performance optimization, and ongoing website management, collaborating with clients and teams throughout the process.
               </p>
             </div>
           </div>

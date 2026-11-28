@@ -261,3 +261,7 @@
   animation: aurora-drift 18s ease-in-out infinite;
   pointer-events: none;
 }
+
+.project-placeholder {
+  background: radial-gradient(circle at 80% 20%, color-mix(in oklab, var(--accent) 22%, transparent), transparent 45%), linear-gradient(140deg, var(--surface-2), var(--surface));
+}
